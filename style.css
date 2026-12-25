@@ -397,14 +397,11 @@ body {
 /* LETTER TEXT */
 
 .letter-content {
-    width: 100%;
-    max-width: 640px;
-    margin: 0 auto;
     font-family: "Noto Serif Bengali", serif;
     font-size: 15px;
     line-height: 2.05;
     color: #49372f;
-    text-align: center;
+    text-align: left;
 }
 
 .letter-content p {
@@ -419,7 +416,7 @@ body {
 }
 
 .letter-signature {
-    text-align: center;
+    text-align: right;
     margin-top: 25px;
     line-height: 1.8;
 }
