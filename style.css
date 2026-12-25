@@ -143,6 +143,7 @@ body {
     margin: auto;
     text-align: center;
     padding: 15px 0;
+    transform: translateX(-8px);
 }
 
 .small-heart {
@@ -438,7 +439,7 @@ body {
 .back-button {
     position: fixed;
     bottom: 15px;
-    left: 50%;
+    left: calc(50% + 50vw);
     transform: translateX(-50%);
     z-index: 5;
     visibility: hidden;
