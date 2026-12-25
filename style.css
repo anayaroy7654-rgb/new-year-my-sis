@@ -445,6 +445,48 @@ body {
 
 /* RESPONSIVE */
 
+@media (min-width: 651px) {
+    .second-page {
+        align-items: center;
+        padding: 14px 24px;
+    }
+
+    .letter-paper {
+        max-width: 900px;
+        padding: 26px 52px 22px;
+    }
+
+    .paper-top-decoration {
+        margin-bottom: 7px;
+    }
+
+    .letter-divider {
+        margin: 8px 0 12px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .letter-content p {
+        margin-bottom: 11px;
+    }
+
+    .letter-content .letter-greeting {
+        margin-bottom: 12px;
+    }
+
+    .letter-signature {
+        margin-top: 14px;
+        line-height: 1.5;
+    }
+
+    .signature-name {
+        font-size: 19px;
+    }
+}
+
 @media (max-width: 650px) {
 
     .page {
