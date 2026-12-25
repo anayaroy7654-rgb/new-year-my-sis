@@ -441,6 +441,9 @@ body {
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
     padding: 8px 22px;
     border-radius: 30px;
     border: 1px solid #ffffff55;
@@ -449,6 +452,12 @@ body {
     font-family: "Hind Siliguri", sans-serif;
     cursor: pointer;
     backdrop-filter: blur(10px);
+}
+
+.pages.next .back-button {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
 }
 
 /* RESPONSIVE */
