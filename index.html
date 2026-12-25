@@ -20,6 +20,7 @@
     <div class="stars" id="stars"></div>
     <div class="ambient ambient-one"></div>
     <div class="ambient ambient-two"></div>
+    <audio id="letterMusic" src="new-year-song.mp3" preload="none" loop></audio>
 
     <main class="pages" id="pages">
         <div class="page-track">
@@ -165,6 +166,8 @@
 
             <div class="letter-paper">
 
+                <span class="visually-hidden" id="musicStatus" aria-live="polite"></span>
+
                 <div class="paper-top-decoration">
                     <span>✦</span>
                     <span>✧</span>
@@ -231,10 +234,6 @@
                 </article>
 
             </div>
-
-            <button class="back-button" id="backButton" aria-label="Return to cover">
-                ←
-            </button>
 
         </section>
 

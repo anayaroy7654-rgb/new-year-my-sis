@@ -355,6 +355,18 @@ body {
     animation: paperAppear .8s ease both;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 @keyframes paperAppear {
     from {
         opacity: 0;
@@ -429,33 +441,6 @@ body {
     color: #a45c78;
     font-size: 21px;
     font-weight: 700;
-}
-
-/* BACK BUTTON */
-
-.back-button {
-    position: fixed;
-    bottom: 15px;
-    left: calc(50% + 50vw);
-    transform: translateX(-50%);
-    z-index: 5;
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    padding: 8px 22px;
-    border-radius: 30px;
-    border: 1px solid #ffffff55;
-    background: #241332cc;
-    color: white;
-    font-family: "Hind Siliguri", sans-serif;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-}
-
-.pages.next .back-button {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
 }
 
 /* RESPONSIVE */
@@ -607,10 +592,6 @@ body {
         font-size: 16px;
     }
 
-    .back-button {
-        bottom: 8px;
-        padding: 6px 16px;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

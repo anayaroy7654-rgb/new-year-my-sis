@@ -1,7 +1,21 @@
 const pages = document.getElementById("pages");
 const openButton = document.getElementById("openButton");
-const backButton = document.getElementById("backButton");
 const stars = document.getElementById("stars");
+const letterMusic = document.getElementById("letterMusic");
+const musicStatus = document.getElementById("musicStatus");
+
+letterMusic.volume = 0.25;
+
+function playMusic() {
+    letterMusic.play()
+        .then(() => {
+            musicStatus.textContent = "Background music is playing.";
+        })
+        .catch((error) => {
+            musicStatus.textContent = "Music could not play. Check your browser audio settings.";
+            console.error("Could not play the supplied song.", error);
+        });
+}
 
 for (let i = 0; i < 100; i++) {
     const star = document.createElement("span");
@@ -18,10 +32,7 @@ for (let i = 0; i < 100; i++) {
 openButton.addEventListener("click", function () {
     pages.classList.add("next");
     document.querySelector(".second-page").scrollTop = 0;
-});
-
-backButton.addEventListener("click", function () {
-    pages.classList.remove("next");
+    playMusic();
 });
 
 function createHeart() {
