@@ -1,30 +1,75 @@
 const pages = document.getElementById("pages");
-const openLetter = document.getElementById("openLetter");
+const openButton = document.getElementById("openButton");
+const backButton = document.getElementById("backButton");
 const stars = document.getElementById("stars");
 
-for (let i = 0; i < 85; i++) {
+for (let i = 0; i < 100; i++) {
     const star = document.createElement("span");
+
     star.className = "star";
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
     star.style.animationDelay = Math.random() * 3 + "s";
-    star.style.opacity = 0.25 + Math.random() * 0.75;
+    star.style.animationDuration = (2 + Math.random() * 3) + "s";
+
     stars.appendChild(star);
 }
 
-openLetter.addEventListener("click", function () {
-    pages.classList.add("show-letter");
-
-    setTimeout(function () {
-        document.querySelector(".letter-page").scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    }, 250);
+openButton.addEventListener("click", function () {
+    pages.classList.add("next");
+    document.querySelector(".second-page").scrollTop = 0;
 });
 
-document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-        pages.classList.remove("show-letter");
+backButton.addEventListener("click", function () {
+    pages.classList.remove("next");
+});
+
+function createHeart() {
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+    heart.textContent = Math.random() > 0.5 ? "♡" : "✦";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-25px";
+    heart.style.fontSize = (12 + Math.random() * 15) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+
+    stars.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 900);
+
+const heartStyle = document.createElement("style");
+
+heartStyle.textContent = `
+    .floating-heart {
+        position: absolute;
+        color: #ffc3df;
+        opacity: 0;
+        pointer-events: none;
+        animation: floatingUp linear forwards;
     }
-});
+
+    @keyframes floatingUp {
+        0% {
+            transform: translateY(0) rotate(0);
+            opacity: 0;
+        }
+
+        15% {
+            opacity: .8;
+        }
+
+        100% {
+            transform: translateY(-110vh) rotate(180deg);
+            opacity: 0;
+        }
+    }
+`;
+
+document.head.appendChild(heartStyle);
