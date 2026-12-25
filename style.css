@@ -1,7 +1,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--night:#171126;--pink:#e9a9b9;--gold:#e9c98c;--ink:#493a38;--paper:#fffaf0}
-html{min-height:100%;scroll-behavior:smooth}
-body{min-height:100vh;overflow:hidden;background:var(--night);font-family:'Hind Siliguri',sans-serif;color:white}
+html{min-height:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{width:100%;min-width:320px;min-height:100vh;overflow:hidden;background:var(--night);font-family:'Hind Siliguri',sans-serif;color:white}
 .pages{display:flex;width:200vw;height:100vh;height:100dvh;transition:transform .85s cubic-bezier(.75,0,.2,1)}
 .pages.show-letter{transform:translateX(-100vw)}
 .page{position:relative;flex:0 0 100vw;width:100vw;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden}
@@ -31,7 +31,7 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 34px #eaa5c366}
 button span{font-size:19px;margin-left:8px}
 .bottom-flourish{margin-top:27px;color:#d9b77e;letter-spacing:6px}
 .letter-page{padding:36px 18px 45px;background:radial-gradient(ellipse at 50% 0%,#6a4566,transparent 48%),linear-gradient(145deg,#21152c,#34203d 55%,#24172e)}
-.letter-paper{position:relative;width:min(100%,790px);min-height:100%;margin:auto;padding:48px clamp(25px,6vw,76px) 42px;overflow:hidden;border:1px solid #e7d5ba;border-radius:5px;color:var(--ink);background:radial-gradient(ellipse at 0 0%,#f4e8d6,transparent 42%),linear-gradient(135deg,#fffdf6,var(--paper) 48%,#fbf1e3);box-shadow:0 24px 80px #08061166,inset 0 0 0 7px #fff9,inset 0 0 0 8px #eadcc7}
+.letter-paper{position:relative;width:min(100%,790px);margin:auto;padding:48px clamp(25px,6vw,76px) 42px;overflow:visible;border:1px solid #e7d5ba;border-radius:5px;color:var(--ink);background:radial-gradient(ellipse at 0 0%,#f4e8d6,transparent 42%),linear-gradient(135deg,#fffdf6,var(--paper) 48%,#fbf1e3);box-shadow:0 24px 80px #08061166,inset 0 0 0 7px #fff9,inset 0 0 0 8px #eadcc7}
 .corner{position:absolute;color:#c6a77a;font-size:20px}
 .corner.top{top:20px;left:24px}
 .corner.bottom{right:24px;bottom:20px}
@@ -41,7 +41,7 @@ header{margin:20px 0 25px;text-align:center}
 header h2{color:#59424a;font-family:'Noto Serif Bengali',serif;font-size:clamp(23px,4vw,31px);font-weight:600;line-height:1.6}
 header h2 span{font-family:sans-serif;font-size:19px}
 .rule{width:100px;height:1px;margin:17px auto;background:#d6bda0}
-.letter-body{width:100%;max-width:610px;margin:auto;font-family:'Noto Serif Bengali',serif;font-size:16px;line-height:2.05;text-align:left}
+.letter-body{width:100%;max-width:610px;margin:auto;font-family:'Noto Serif Bengali',serif;font-size:clamp(14px,1.15vw,16px);line-height:1.85;text-align:left}
 .letter-body p{margin:0 0 19px;opacity:0;transform:translateY(9px);animation:paragraph .55s ease forwards}
 .letter-body p:nth-child(1){animation-delay:.15s}
 .letter-body p:nth-child(2){animation-delay:.28s}
@@ -59,16 +59,34 @@ footer strong{color:#8c596c;font-size:19px}
 .puppy-wrap{width:205px;height:195px;margin-top:13px}
 .opening-content h1{font-size:clamp(36px,10vw,48px)}
 .intro{max-width:300px;font-size:13px}
-.letter-page{padding:14px 9px 22px}
-.letter-paper{padding:38px 23px 32px;box-shadow:0 12px 38px #08061155,inset 0 0 0 5px #fff9,inset 0 0 0 6px #eadcc7}
-header{margin:15px 0 20px}
+.letter-page{padding:10px 8px 16px}
+.letter-paper{width:100%;padding:clamp(24px,6vw,36px) clamp(17px,6vw,23px) 24px;box-shadow:0 12px 38px #08061155,inset 0 0 0 5px #fff9,inset 0 0 0 6px #eadcc7}
+header{margin:12px 0 16px}
 header h2{font-size:clamp(21px,6vw,27px)}
-.letter-body{font-size:14px;line-height:1.95}
-.letter-body p{margin-bottom:16px}
+.letter-body{font-size:14px;line-height:1.7}
+.letter-body p{margin-bottom:12px}
 .wish{font-size:14px}
 footer{font-size:14px}
 }
-@media(max-width:360px){.letter-paper{padding-right:17px;padding-left:17px}.letter-body{font-size:13px}}
+@media(min-width:601px) and (max-width:900px){
+.letter-page{padding:22px 14px 24px}
+.letter-paper{width:100%;padding:34px clamp(28px,6vw,48px) 30px}
+.letter-body{font-size:15px;line-height:1.75}
+}
+@media(max-width:360px){.letter-paper{padding-right:16px;padding-left:16px}.letter-body{font-size:13px;line-height:1.65}}
+@media(max-height:500px) and (orientation:landscape){
+.opening-page{padding:8px 12px}
+.puppy-wrap{width:120px;height:108px;margin:2px auto}
+.kicker{margin-top:0;font-size:12px}
+.opening-content h1{font-size:clamp(28px,5vw,34px)}
+.intro{margin:6px auto 9px;font-size:12px}
+button{min-height:44px}
+.bottom-flourish{margin-top:7px}
+.letter-page{padding-top:12px;padding-bottom:12px}
+.letter-paper{padding-top:24px;padding-bottom:22px}
+header{margin-top:8px;margin-bottom:12px}
+.letter-body p{margin-bottom:10px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{
 @page{size:A4;margin:12mm}
