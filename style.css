@@ -40,7 +40,7 @@ body {
     width: 200vw;
     height: 100vh;
     height: 100dvh;
-    transition: transform 0.9s cubic-bezier(.77, 0, .18, 1);
+    transition: transform 0.5s cubic-bezier(.77, 0, .18, 1);
 }
 
 .pages.next .page-track {
@@ -388,6 +388,29 @@ body {
     margin-bottom: 13px;
 }
 
+.letter-new-year-headline {
+    margin: 0 0 18px;
+    padding: 6px 12px;
+    color: #987057;
+    text-align: center;
+}
+
+.letter-new-year-headline span,
+.letter-new-year-headline small {
+    display: block;
+}
+
+.letter-new-year-headline span {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.letter-new-year-headline small {
+    margin-top: 2px;
+    color: #9a8067;
+    font-size: 11px;
+}
+
 .letter-divider {
     text-align: center;
     color: #c68b9d;
@@ -441,6 +464,15 @@ body {
     color: #a45c78;
     font-size: 21px;
     font-weight: 700;
+}
+
+.signature-role {
+    display: inline-block;
+    margin-left: 5px;
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: .58em;
+    font-weight: 500;
+    vertical-align: middle;
 }
 
 /* RESPONSIVE */
